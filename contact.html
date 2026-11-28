@@ -752,9 +752,24 @@
         const selectedCurrency = sessionStorage.getItem('selectedCurrency') || 'BWP';
 
         const packageMap = {
+            onepage: {
+                id: 'onepage',
+                name: 'One Page Website',
+                price: 'P700',
+                minPriceBWP: 700,
+                maxPriceBWP: 700,
+                currency: selectedCurrency,
+                currencySymbol: currencySymbols[selectedCurrency],
+                convertedMin: Math.round(convertFromBWP(700, selectedCurrency)),
+                convertedMax: Math.round(convertFromBWP(700, selectedCurrency)),
+                features: [
+                    '1 page', 'Mobile responsive', 'Simple design',
+                    'Domain + SSL included', 'Basic SEO', '1 business email'
+                ]
+            },
             starter: {
                 id: 'starter',
-                name: 'Small Business Starter',
+                name: 'Small Business Starter Website',
                 price: 'P1,500',
                 minPriceBWP: 1500,
                 maxPriceBWP: 1500,
@@ -763,18 +778,13 @@
                 convertedMin: Math.round(convertFromBWP(1500, selectedCurrency)),
                 convertedMax: Math.round(convertFromBWP(1500, selectedCurrency)),
                 features: [
-                    'Custom site with domain included',
-                    '3 responsive pages',
-                    'Mobile friendly design',
-                    'Contact form integration',
-                    'Basic designs',
-                    'Basic SEO & social media links',
-                    'SSL certificate included'
+                    '5 pages', 'Mobile responsive', 'Basic design',
+                    'Domain + SSL included', 'Good SEO', '2 business emails'
                 ]
             },
             business: {
                 id: 'business',
-                name: 'Growing Business',
+                name: 'Growing Business Website',
                 price: 'P3,000',
                 minPriceBWP: 3000,
                 maxPriceBWP: 3000,
@@ -783,13 +793,8 @@
                 convertedMin: Math.round(convertFromBWP(3000, selectedCurrency)),
                 convertedMax: Math.round(convertFromBWP(3000, selectedCurrency)),
                 features: [
-                    'Custom site + domain included',
-                    '3 - 5 responsive pages',
-                    'Admin dashboard for CMS',
-                    'Advanced SEO + Blog section',
-                    'Advanced designs',
-                    'Google Maps & Analytics setup',
-                    'Contact forms & email integration'
+                    '5+ pages', 'Mobile responsive', 'Advanced design',
+                    'Domain + SSL included', 'Advanced SEO', '3 business emails'
                 ]
             },
             appdev: {
@@ -802,16 +807,7 @@
                 currencySymbol: currencySymbols[selectedCurrency],
                 convertedMin: Math.round(convertFromBWP(5000, selectedCurrency)),
                 convertedMax: Math.round(convertFromBWP(5000, selectedCurrency)),
-                features: [
-                    'Build exclusively for Android',
-                    'Custom UI/UX design',
-                    'User auth & profiles',
-                    'Push notifications',
-                    'Admin dashboard / backend',
-                    'Published to Play Store',
-                    'Database & API integration',
-                    'Post-launch bug fixes & support'
-                ]
+                features: ['Android app', 'Admin backend', 'Google Play launch']
             }
         };
 

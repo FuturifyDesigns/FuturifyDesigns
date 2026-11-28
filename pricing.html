@@ -86,47 +86,19 @@
             text-transform: uppercase;
             color: var(--text-muted);
         }
-        .custom-dropdown { position: relative; min-width: 220px; z-index: 20; }
-        .custom-dropdown-selected {
+        .currency-select {
+            min-width: 220px;
             font-size: 13px;
             color: var(--text);
             background: var(--bg-elevated);
             border: 1px solid var(--gold-border);
             padding: 11px 16px;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            transition: border-color 0.3s;
+            border-radius: 0;
         }
-        .custom-dropdown-selected::after { content: '▾'; color: var(--gold); margin-left: 10px; }
-        .custom-dropdown-selected:hover { border-color: rgba(201,162,75,0.5); }
-        .custom-dropdown-options {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            background: #111;
-            border: 1px solid var(--gold-border);
-            border-top: none;
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s var(--ease);
-            z-index: 30;
-        }
-        .custom-dropdown.open .custom-dropdown-options { max-height: 280px; overflow-y: auto; }
-        .custom-dropdown-option {
-            font-size: 12px;
-            color: var(--text-muted);
-            padding: 10px 16px;
-            cursor: pointer;
-            transition: color 0.2s, background 0.2s;
-        }
-        .custom-dropdown-option:hover,
-        .custom-dropdown-option.selected {
-            color: var(--text);
-            background: var(--gold-soft);
-        }
+        .currency-select:hover,
+        .currency-select:focus-visible { border-color: var(--gold); outline: 2px solid transparent; }
+        .currency-select option { color: #f3eee4; background: #111; }
         .exchange-rate-info {
             font-size: 11px;
             color: var(--text-muted);
@@ -153,9 +125,11 @@
         }
         .pricing-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: clamp(16px, 2vw, 24px);
             align-items: stretch;
+            max-width: 1120px;
+            margin: 0 auto;
         }
 
         .pricing-card {
@@ -291,6 +265,7 @@
             font-weight: 300;
         }
         .disclaimer strong { color: var(--text); font-weight: 500; }
+        .disclaimer p + p { margin-top: 10px; }
 
         .cta-band {
             margin: 0 var(--space-x) clamp(64px, 10vh, 100px);
@@ -378,7 +353,7 @@
         @media (max-width: 600px) {
             .footer-grid { grid-template-columns: 1fr; }
             .currency-bar { flex-direction: column; align-items: flex-start; }
-            .custom-dropdown { width: 100%; }
+            .currency-select { width: 100%; }
         }
     </style>
 </head>
@@ -408,23 +383,14 @@
         </section>
 
         <div class="currency-bar reveal">
-            <span class="currency-label">Currency</span>
-            <div class="custom-dropdown" id="currencyDropdown">
-                <div class="custom-dropdown-selected" onclick="toggleDropdown()">BWP</div>
-                <div class="custom-dropdown-options">
-                    <div class="custom-dropdown-option selected" data-value="BWP">BWP — Botswana Pula</div>
-                    <div class="custom-dropdown-option" data-value="USD">USD — US Dollar</div>
-                    <div class="custom-dropdown-option" data-value="ZAR">ZAR — South African Rand</div>
-                    <div class="custom-dropdown-option" data-value="EUR">EUR — Euro</div>
-                </div>
-                <select class="currency-dropdown" id="currencySelect" style="display:none" aria-hidden="true">
-                    <option value="BWP">BWP</option>
-                    <option value="USD">USD</option>
-                    <option value="ZAR">ZAR</option>
-                    <option value="EUR">EUR</option>
-                    <option value="GBP">GBP</option>
-                </select>
-            </div>
+            <label class="currency-label" for="currencySelect">Currency</label>
+            <select class="currency-select" id="currencySelect">
+                <option value="BWP">BWP — Botswana Pula</option>
+                <option value="USD">USD — US Dollar</option>
+                <option value="ZAR">ZAR — South African Rand</option>
+                <option value="EUR">EUR — Euro</option>
+                <option value="GBP">GBP — British Pound</option>
+            </select>
             <div class="exchange-rate-info">
                 <span id="rateValue">Base currency</span>
                 <span id="rateUpdate"></span>
@@ -435,7 +401,36 @@
         <section class="pricing-section">
             <div class="pricing-grid">
                 <article class="pricing-card reveal">
-                    <h2 class="package-name">Small Business Starter</h2>
+                    <h2 class="package-name">One Page Website</h2>
+                    <p class="package-description">A simple, mobile responsive introduction to your business.</p>
+                    <div class="price-section">
+                        <div class="price-label">One-time Setup</div>
+                        <div class="price" data-min="700" data-max="700"><span class="currency-symbol">P</span><span class="price-value">700</span></div>
+                    </div>
+                    <div class="recurring-prices">
+                        <div class="recurring-item">
+                            <span class="recurring-label">Maintenance &amp; Support /mo</span>
+                            <span class="recurring-price" data-min="50" data-max="50"><span class="currency-symbol">P</span><span class="price-value">50</span></span>
+                        </div>
+                    </div>
+                    <div class="quarterly-tag">
+                        <i class="far fa-calendar-alt"></i>
+                        <span>Quarterly option (3 months)</span>
+                        <span class="quarterly-price" data-min="150" data-max="150"><span class="currency-symbol">P</span><span class="price-value">150</span></span>
+                    </div>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> 1 page</li>
+                        <li><i class="fas fa-check"></i> Mobile responsive</li>
+                        <li><i class="fas fa-check"></i> Simple design</li>
+                        <li><i class="fas fa-check"></i> Domain + SSL included</li>
+                        <li><i class="fas fa-check"></i> Basic SEO</li>
+                        <li><i class="fas fa-check"></i> 1 business email</li>
+                    </ul>
+                    <a href="#" class="btn btn-ghost" onclick="selectPackage('onepage',700,700,event)">Select Package</a>
+                </article>
+
+                <article class="pricing-card reveal">
+                    <h2 class="package-name">Small Business Starter Website</h2>
                     <p class="package-description">Perfect for small businesses and startups establishing their online presence.</p>
                     <div class="price-section">
                         <div class="price-label">One-time Setup</div>
@@ -443,7 +438,66 @@
                     </div>
                     <div class="recurring-prices">
                         <div class="recurring-item">
-                            <span class="recurring-label">Hosting &amp; Maintenance /mo</span>
+                            <span class="recurring-label">Maintenance &amp; Support /mo</span>
+                            <span class="recurring-price" data-min="50" data-max="50"><span class="currency-symbol">P</span><span class="price-value">50</span></span>
+                        </div>
+                    </div>
+                    <div class="quarterly-tag">
+                        <i class="far fa-calendar-alt"></i>
+                        <span>Quarterly option (3 months)</span>
+                        <span class="quarterly-price" data-min="150" data-max="150"><span class="currency-symbol">P</span><span class="price-value">150</span></span>
+                    </div>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> 5 pages</li>
+                        <li><i class="fas fa-check"></i> Mobile responsive</li>
+                        <li><i class="fas fa-check"></i> Basic design</li>
+                        <li><i class="fas fa-check"></i> Domain + SSL included</li>
+                        <li><i class="fas fa-check"></i> Good SEO</li>
+                        <li><i class="fas fa-check"></i> 2 business emails</li>
+                    </ul>
+                    <a href="#" class="btn btn-ghost" onclick="selectPackage('starter',1500,1500,event)">Select Package</a>
+                </article>
+
+                <article class="pricing-card featured reveal">
+                    <span class="popular-badge">Best Seller</span>
+                    <h2 class="package-name">Growing Business Website</h2>
+                    <p class="package-description">Ideal for growing businesses that need more functionality and professional features.</p>
+                    <div class="price-section">
+                        <div class="price-label">One-time Setup</div>
+                        <div class="price" data-min="3000" data-max="3000"><span class="currency-symbol">P</span><span class="price-value">3,000</span></div>
+                    </div>
+                    <div class="recurring-prices">
+                        <div class="recurring-item">
+                            <span class="recurring-label">Maintenance &amp; Support /mo</span>
+                            <span class="recurring-price" data-min="50" data-max="50"><span class="currency-symbol">P</span><span class="price-value">50</span></span>
+                        </div>
+                    </div>
+                    <div class="quarterly-tag">
+                        <i class="far fa-calendar-alt"></i>
+                        <span>Quarterly option (3 months)</span>
+                        <span class="quarterly-price" data-min="150" data-max="150"><span class="currency-symbol">P</span><span class="price-value">150</span></span>
+                    </div>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> 5+ pages</li>
+                        <li><i class="fas fa-check"></i> Mobile responsive</li>
+                        <li><i class="fas fa-check"></i> Advanced design</li>
+                        <li><i class="fas fa-check"></i> Domain + SSL included</li>
+                        <li><i class="fas fa-check"></i> Advanced SEO</li>
+                        <li><i class="fas fa-check"></i> 3 business emails</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" onclick="selectPackage('business',3000,3000,event)">Select Package</a>
+                </article>
+
+                <article class="pricing-card reveal">
+                    <h2 class="package-name">Mobile App Development</h2>
+                    <p class="package-description">From concept to launch — developed and published to the Google Play Store.</p>
+                    <div class="price-section">
+                        <div class="price-label">One-time Setup</div>
+                        <div class="price" data-min="5000" data-max="5000"><span class="currency-symbol">P</span><span class="price-value">5,000</span></div>
+                    </div>
+                    <div class="recurring-prices">
+                        <div class="recurring-item">
+                            <span class="recurring-label">Maintenance &amp; Support /mo</span>
                             <span class="recurring-price" data-min="100" data-max="100"><span class="currency-symbol">P</span><span class="price-value">100</span></span>
                         </div>
                     </div>
@@ -453,80 +507,17 @@
                         <span class="quarterly-price" data-min="300" data-max="300"><span class="currency-symbol">P</span><span class="price-value">300</span></span>
                     </div>
                     <ul class="feature-list">
-                        <li><i class="fas fa-check"></i> 3 responsive pages</li>
-                        <li><i class="fas fa-check"></i> Mobile friendly</li>
-                        <li><i class="fas fa-check"></i> Contact form</li>
-                        <li><i class="fas fa-check"></i> Basic designs</li>
-                        <li><i class="fas fa-check"></i> Basic SEO &amp; social</li>
-                        <li><i class="fas fa-check"></i> SSL certificate</li>
-                    </ul>
-                    <a href="#" class="btn btn-ghost" onclick="selectPackage('starter',1500,1500,event)">Select Package</a>
-                </article>
-
-                <article class="pricing-card featured reveal">
-                    <span class="popular-badge">Popular</span>
-                    <h2 class="package-name">Growing Business</h2>
-                    <p class="package-description">Ideal for growing businesses that need more functionality and professional features.</p>
-                    <div class="price-section">
-                        <div class="price-label">One-time Setup</div>
-                        <div class="price" data-min="3000" data-max="3000"><span class="currency-symbol">P</span><span class="price-value">3,000</span></div>
-                    </div>
-                    <div class="recurring-prices">
-                        <div class="recurring-item">
-                            <span class="recurring-label">Hosting &amp; Maintenance /mo</span>
-                            <span class="recurring-price" data-min="150" data-max="150"><span class="currency-symbol">P</span><span class="price-value">150</span></span>
-                        </div>
-                    </div>
-                    <div class="quarterly-tag">
-                        <i class="far fa-calendar-alt"></i>
-                        <span>Quarterly option (3 months)</span>
-                        <span class="quarterly-price" data-min="450" data-max="450"><span class="currency-symbol">P</span><span class="price-value">450</span></span>
-                    </div>
-                    <ul class="feature-list">
-                        <li><i class="fas fa-check"></i> 3–5 pages</li>
-                        <li><i class="fas fa-check"></i> Admin CMS dashboard</li>
-                        <li><i class="fas fa-check"></i> Advanced SEO + Blog</li>
-                        <li><i class="fas fa-check"></i> Advanced designs</li>
-                        <li><i class="fas fa-check"></i> Google Maps &amp; Analytics</li>
-                        <li><i class="fas fa-check"></i> Contact forms &amp; email</li>
-                    </ul>
-                    <a href="#" class="btn btn-primary" onclick="selectPackage('business',3000,3000,event)">Select Package</a>
-                </article>
-
-                <article class="pricing-card reveal">
-                    <h2 class="package-name">Mobile App Development</h2>
-                    <p class="package-description">From concept to launch — developed and published to the Google Play Store.</p>
-                    <div class="price-section">
-                        <div class="price-label">Starting From</div>
-                        <div class="price" data-min="5000" data-max="5000"><span class="currency-symbol">P</span><span class="price-value">5,000</span></div>
-                    </div>
-                    <div class="recurring-prices">
-                        <div class="recurring-item">
-                            <span class="recurring-label">Maintenance &amp; Support /mo</span>
-                            <span class="recurring-price" data-min="200" data-max="200"><span class="currency-symbol">P</span><span class="price-value">200</span></span>
-                        </div>
-                    </div>
-                    <div class="quarterly-tag">
-                        <i class="far fa-calendar-alt"></i>
-                        <span>Quarterly option (3 months)</span>
-                        <span class="quarterly-price" data-min="600" data-max="600"><span class="currency-symbol">P</span><span class="price-value">600</span></span>
-                    </div>
-                    <ul class="feature-list">
-                        <li><i class="fas fa-check"></i> Android only</li>
-                        <li><i class="fas fa-check"></i> Custom UI/UX</li>
-                        <li><i class="fas fa-check"></i> User auth</li>
-                        <li><i class="fas fa-check"></i> Push notifications</li>
-                        <li><i class="fas fa-check"></i> Admin dashboard</li>
-                        <li><i class="fas fa-check"></i> Play Store publish</li>
-                        <li><i class="fas fa-check"></i> Database &amp; API</li>
-                        <li><i class="fas fa-check"></i> Post-launch support</li>
+                        <li><i class="fas fa-check"></i> Android app</li>
+                        <li><i class="fas fa-check"></i> Admin backend</li>
+                        <li><i class="fas fa-check"></i> Google Play launch</li>
                     </ul>
                     <a href="#" class="btn btn-ghost" onclick="selectPackage('appdev',5000,5000,event)">Select Package</a>
                 </article>
             </div>
 
             <div class="disclaimer reveal">
-                <p><strong>Pricing &amp; Scope:</strong> All packages are designed for typical small to medium business needs with standard traffic volumes and storage requirements. Custom scope, integrations, or high-traffic systems may be quoted separately after a brief consultation.</p>
+                <p><strong>Domain renewal:</strong> The domain is included initially and is valid for one year. The client pays for renewal; we will notify you when it is due.</p>
+                <p><strong>Pricing &amp; Scope:</strong> Custom scope, integrations, or high-traffic systems may be quoted separately after a brief consultation. Non-BWP prices are estimates; the BWP price is the reference.</p>
             </div>
         </section>
 
@@ -586,13 +577,10 @@
     <a class="wa-btn" href="https://wa.me/26777783823" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
 
     <script>
-    function toggleDropdown() {
-        document.getElementById('currencyDropdown').classList.toggle('open');
-    }
-    window.toggleDropdown = toggleDropdown;
-
     var conversionRates = { BWP: 1, USD: 0.073, ZAR: 1.35, EUR: 0.067, GBP: 0.057 };
     var currencySymbols = { BWP: 'P', USD: '$', ZAR: 'R', EUR: '€', GBP: '£' };
+    var liveRates = false;
+    var exchangeApiUrl = 'https://api.exchangerate-api.com/v4/latest/BWP';
 
     function updatePrices() {
         var sc = document.getElementById('currencySelect').value;
@@ -607,67 +595,59 @@
             if (value) value.textContent = min === max ? min.toLocaleString() : min.toLocaleString() + ' - ' + max.toLocaleString();
         });
         document.getElementById('rateValue').textContent = sc === 'BWP' ? 'Base currency' : '1 BWP = ' + rate.toFixed(4) + ' ' + sc;
+        document.getElementById('rateUpdate').textContent = sc === 'BWP' ? '' : (liveRates ? 'Live rate' : 'Indicative rate');
     }
 
-    document.querySelectorAll('.custom-dropdown-option').forEach(function (opt) {
-        opt.addEventListener('click', function () {
-            var value = this.getAttribute('data-value');
-            var dropdown = document.getElementById('currencyDropdown');
-            document.getElementById('currencySelect').value = value;
-            dropdown.querySelector('.custom-dropdown-selected').textContent = value;
-            dropdown.querySelectorAll('.custom-dropdown-option').forEach(function (item) { item.classList.remove('selected'); });
-            this.classList.add('selected');
-            dropdown.classList.remove('open');
-            updatePrices();
-        });
-    });
+    async function fetchExchangeRates() {
+        try {
+            var response = window.FuturifySecurity
+                ? await window.FuturifySecurity.secureFetch(exchangeApiUrl, {}, 'exchange_rates', 20, 300000)
+                : await fetch(exchangeApiUrl);
+            if (!response.ok) throw new Error('Exchange rates unavailable');
+            var data = await response.json();
+            if (!data.rates) throw new Error('Exchange rates missing');
+            Object.keys(conversionRates).forEach(function (code) {
+                if (Number.isFinite(data.rates[code]) && data.rates[code] > 0) conversionRates[code] = data.rates[code];
+            });
+            liveRates = true;
+        } catch (error) {
+            liveRates = false;
+        }
+        updatePrices();
+    }
 
-    document.addEventListener('click', function (e) {
-        var dropdown = document.getElementById('currencyDropdown');
-        if (dropdown && !dropdown.contains(e.target)) dropdown.classList.remove('open');
-    });
-
-    document.getElementById('refreshRate').addEventListener('click', updatePrices);
+    document.getElementById('currencySelect').addEventListener('change', updatePrices);
+    document.getElementById('refreshRate').addEventListener('click', fetchExchangeRates);
 
     function selectPackage(id, min, max, event) {
         event.preventDefault();
         var currency = document.getElementById('currencySelect').value;
         var rate = conversionRates[currency];
         var packages = {
-            starter: {
-                name: 'Small Business Starter',
+            onepage: {
+                name: 'One Page Website',
                 features: [
-                    '3 responsive pages',
-                    'Mobile friendly design',
-                    'Contact form integration',
-                    'Basic designs',
-                    'Basic SEO & social media links',
-                    'SSL certificate included'
+                    '1 page', 'Mobile responsive', 'Simple design',
+                    'Domain + SSL included', 'Basic SEO', '1 business email'
+                ]
+            },
+            starter: {
+                name: 'Small Business Starter Website',
+                features: [
+                    '5 pages', 'Mobile responsive', 'Basic design',
+                    'Domain + SSL included', 'Good SEO', '2 business emails'
                 ]
             },
             business: {
-                name: 'Growing Business',
+                name: 'Growing Business Website',
                 features: [
-                    '3 - 5 responsive pages',
-                    'Admin dashboard for CMS',
-                    'Advanced SEO + Blog section',
-                    'Advanced designs',
-                    'Google Maps & Analytics setup',
-                    'Contact forms & email integration'
+                    '5+ pages', 'Mobile responsive', 'Advanced design',
+                    'Domain + SSL included', 'Advanced SEO', '3 business emails'
                 ]
             },
             appdev: {
                 name: 'Mobile App Development',
-                features: [
-                    'Build exclusively for Android',
-                    'Custom UI/UX design',
-                    'User auth & profiles',
-                    'Push notifications',
-                    'Admin dashboard / backend',
-                    'Published to Play Store',
-                    'Database & API integration',
-                    'Post-launch bug fixes & support'
-                ]
+                features: ['Android app', 'Admin backend', 'Google Play launch']
             }
         };
         var convertedMin = Math.round(min * rate);
@@ -694,12 +674,9 @@
     var saved = sessionStorage.getItem('selectedCurrency');
     if (saved && conversionRates[saved]) {
         document.getElementById('currencySelect').value = saved;
-        document.querySelector('#currencyDropdown .custom-dropdown-selected').textContent = saved;
-        document.querySelectorAll('.custom-dropdown-option').forEach(function (item) {
-            item.classList.toggle('selected', item.getAttribute('data-value') === saved);
-        });
     }
     updatePrices();
+    fetchExchangeRates();
     </script>
 </body>
 </html>
