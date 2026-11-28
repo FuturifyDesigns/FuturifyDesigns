@@ -24,9 +24,10 @@
             ping: 'ping_showcase.png',
             'marketsphere-app': 'marketsphere_app_showcase.png',
             nakolive: 'portfolio-media/nakolive-splash.jpg',
-            prestige: 'portfolio-media/prestige-home.png'
+            prestige: 'portfolio-media/prestige-home.png',
+            puritech: 'portfolio-media/puritech-home.png'
         };
-        var imageOnly = id === 'nakolive' || id === 'prestige';
+        var imageOnly = id === 'nakolive' || id === 'prestige' || id === 'puritech';
         window.__projectPoster = posters[id] || ('thumb-' + id + '.jpg');
         function preload(as, href, type) {
             var l = document.createElement('link');
@@ -436,7 +437,7 @@
             (function () {
                 var id = window.__projectId;
                 var video = document.getElementById('detailVideo');
-                if (!id || !video || id === 'nakolive' || id === 'prestige') return;
+                if (!id || !video || id === 'nakolive' || id === 'prestige' || id === 'puritech') return;
                 if (window.__projectPoster) video.poster = window.__projectPoster;
                 video.src = 'videos/' + id + '.mp4';
                 video.load();
@@ -644,6 +645,21 @@
                 cta: 'View Site',
                 industry: 'Botswana destination tours',
                 summary: 'A premium travel website for tailored Botswana journeys, bringing together private safaris, river cruises, destination discovery, and shuttle planning in an elegant editorial experience.'
+            },
+            puritech: {
+                title: 'Puritech',
+                type: 'Website',
+                tags: ['Website', 'E-commerce', 'Water Treatment'],
+                screenshots: [
+                    { src: 'portfolio-media/puritech-home.png', alt: 'Puritech home page introducing water treatment solutions' },
+                    { src: 'portfolio-media/puritech-shop.png', alt: 'Puritech shop with product search, categories, and water purification products' },
+                    { src: 'portfolio-media/puritech-contact.png', alt: 'Puritech contact page with showroom details and enquiry form' }
+                ],
+                phone: false,
+                url: 'https://water.co.bw',
+                cta: 'Visit Site',
+                industry: 'Water purification e-commerce',
+                summary: 'A Botswana water treatment storefront with a searchable product catalog, category browsing, and direct product enquiries.'
             },
             startup: {
                 title: 'StartUp',
