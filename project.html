@@ -25,9 +25,12 @@
             'marketsphere-app': 'marketsphere_app_showcase.png',
             nakolive: 'portfolio-media/nakolive-splash.jpg',
             prestige: 'portfolio-media/prestige-home.png',
-            puritech: 'portfolio-media/puritech-home.png'
+            puritech: 'portfolio-media/puritech-home.png',
+            okowe: 'portfolio-media/okowe-home.png',
+            'alm-sfs': 'portfolio-media/alm-sfs-home.png',
+            vitalize: 'portfolio-media/vitalize-home.png'
         };
-        var imageOnly = id === 'nakolive' || id === 'prestige' || id === 'puritech';
+        var imageOnly = id === 'nakolive' || id === 'prestige' || id === 'puritech' || id === 'okowe' || id === 'alm-sfs' || id === 'vitalize';
         window.__projectPoster = posters[id] || ('thumb-' + id + '.jpg');
         function preload(as, href, type) {
             var l = document.createElement('link');
@@ -437,7 +440,7 @@
             (function () {
                 var id = window.__projectId;
                 var video = document.getElementById('detailVideo');
-                if (!id || !video || id === 'nakolive' || id === 'prestige' || id === 'puritech') return;
+                if (!id || !video || id === 'nakolive' || id === 'prestige' || id === 'puritech' || id === 'okowe' || id === 'alm-sfs' || id === 'vitalize') return;
                 if (window.__projectPoster) video.poster = window.__projectPoster;
                 video.src = 'videos/' + id + '.mp4';
                 video.load();
@@ -660,6 +663,51 @@
                 cta: 'Visit Site',
                 industry: 'Water purification e-commerce',
                 summary: 'A Botswana water treatment storefront with a searchable product catalog, category browsing, and direct product enquiries.'
+            },
+            okowe: {
+                title: 'Okowe',
+                type: 'Website',
+                tags: ['Website', 'Education', 'School Discovery'],
+                screenshots: [
+                    { src: 'portfolio-media/okowe-home.png', alt: 'Okowe home page with school discovery and app preview' },
+                    { src: 'portfolio-media/okowe-how.png', alt: 'Okowe how it works page explaining the enrolment flow' },
+                    { src: 'portfolio-media/okowe-regions.png', alt: 'Okowe regions page for Botswana and Zimbabwe' }
+                ],
+                phone: false,
+                url: 'https://okowe.co.bw',
+                cta: 'Visit Site',
+                industry: 'Education and school discovery',
+                summary: 'A school discovery website for families in Botswana and Zimbabwe, introducing school search, comparison, admissions information, uniforms, and transport.'
+            },
+            'alm-sfs': {
+                title: 'ALM-SFS Strategic Forensic Solutions',
+                type: 'Website',
+                tags: ['Website', 'Consulting', 'Forensics'],
+                screenshots: [
+                    { src: 'portfolio-media/alm-sfs-home.png', alt: 'ALM-SFS home page with financial crime advisory introduction' },
+                    { src: 'portfolio-media/alm-sfs-services.png', alt: 'ALM-SFS services page with investigations and due diligence' },
+                    { src: 'portfolio-media/alm-sfs-articles.png', alt: 'ALM-SFS articles page' }
+                ],
+                phone: false,
+                url: 'https://forensicssolutions.co.bw',
+                cta: 'Visit Site',
+                industry: 'Financial crime and risk advisory',
+                summary: 'A professional website for a Botswana forensic consulting practice, presenting its investigations, due diligence, risk advisory services, and enquiry path.'
+            },
+            vitalize: {
+                title: 'Vitalize',
+                type: 'Website',
+                tags: ['Website', 'Bottled Water', 'Products'],
+                screenshots: [
+                    { src: 'portfolio-media/vitalize-home.png', alt: 'Vitalize home page featuring SplashH2O bottled water' },
+                    { src: 'portfolio-media/vitalize-offers.png', alt: 'Vitalize offers page for bulk supply and events' },
+                    { src: 'portfolio-media/vitalize-products.png', alt: 'Vitalize products page with bottled water sizes' }
+                ],
+                phone: false,
+                url: 'https://vitalize.co.bw',
+                cta: 'Visit Site',
+                industry: 'Bottled water and water equipment',
+                summary: 'A product-focused website for Vitalize and SplashH₂O, presenting purified bottled water, supply options, products, and direct enquiries.'
             },
             startup: {
                 title: 'StartUp',
